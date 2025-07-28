@@ -15,7 +15,7 @@ public class UserForBurgerService {
     private static final String BASE_URL = "https://stellarburgers.nomoreparties.site/";
     private static final String CREATE_USER_URL_PATH = "/api/auth/register";
     private static final String LOGIN_USER_URL_PATH = "/api/auth/login";
-    private static final String DELETE_USER_URL_PATH = "/api/auth/user";
+    private static final String USER_URL_PATH = "/api/auth/user";
 
     private static final RequestSpecification REQUEST_SPECIFICATION = new RequestSpecBuilder()
             .setBaseUri(BASE_URL)
@@ -48,12 +48,43 @@ public class UserForBurgerService {
                 .spec(RESPONSE_SPECIFICATION);
     }
 
+    @Step("Шаг - обновление информации о пользователе с авторизацией")
+    public ValidatableResponse updateAuthorizedUser(String authToken, User user) {
+        return given()
+                .spec(REQUEST_SPECIFICATION)
+                .header("Authorization", authToken)
+                .body(user)
+                .patch(USER_URL_PATH)
+                .then()
+                .spec(RESPONSE_SPECIFICATION);
+    }
+
+    @Step("Шаг - обновление информации о пользователе без авторизации")
+    public ValidatableResponse updateUnauthorizedUser(User user) {
+        return given()
+                .spec(REQUEST_SPECIFICATION)
+                .body(user)
+                .patch(USER_URL_PATH)
+                .then()
+                .spec(RESPONSE_SPECIFICATION);
+    }
+
+    @Step("Шаг - получение информации о пользователе")
+    public ValidatableResponse getInfoUser(String authToken) {
+        return given()
+                .spec(REQUEST_SPECIFICATION)
+                .header("Authorization", authToken)
+                .get(USER_URL_PATH)
+                .then()
+                .spec(RESPONSE_SPECIFICATION);
+    }
+
     @Step("Шаг - удаление пользователя")
     public ValidatableResponse deleteUser(String authToken) {
         return given()
                 .spec(REQUEST_SPECIFICATION)
                 .header("Authorization", authToken)
-                .delete(DELETE_USER_URL_PATH)
+                .delete(USER_URL_PATH)
                 .then()
                 .spec(RESPONSE_SPECIFICATION);
     }
