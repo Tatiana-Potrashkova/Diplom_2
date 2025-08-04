@@ -1,3 +1,5 @@
+package apiTests;
+
 import io.qameta.allure.Step;
 import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.AfterEach;
@@ -13,10 +15,13 @@ import static org.hamcrest.Matchers.notNullValue;
 
 @DisplayName("Тесты на логин пользователя")
 public class LoginUserTest {
+
     private static final String INVALID_CREDENTIALS_MESSAGE = "email or password are incorrect";
+
     private static final String TEST_NAME = "test_username";
     private static final String TEST_EMAIL = "test_email@email.ru";
     private static final String TEST_PASSWORD = "password";
+
     private static final String INVALID_LOGIN = "invalid@email.com";
     private static final String INVALID_PASSWORD = "invalid_password";
 
@@ -25,6 +30,8 @@ public class LoginUserTest {
     private String authToken;
 
     @BeforeEach
+    @DisplayName("Подготовка тестовых данных")
+    @Step("Создать тестового пользователя")
     public void before() {
         userForBurgerService = new UserForBurgerService();
         user = new User(TEST_NAME, TEST_EMAIL, TEST_PASSWORD);
@@ -32,7 +39,8 @@ public class LoginUserTest {
     }
 
     @AfterEach
-    @Step("Удаление тестовых данных")
+    @DisplayName("Очистка тестовых данных")
+    @Step("Удалить тестового пользователя")
     public void after() {
         if (authToken != null) {
             userForBurgerService.deleteUser(authToken);

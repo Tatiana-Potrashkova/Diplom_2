@@ -1,6 +1,7 @@
 package service;
 
 public class Credentials {
+
     private final String email;
     private final String password;
 

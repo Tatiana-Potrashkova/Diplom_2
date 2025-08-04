@@ -12,6 +12,7 @@ import io.restassured.specification.ResponseSpecification;
 import static io.restassured.RestAssured.given;
 
 public class UserForBurgerService {
+
     private static final String BASE_URL = "https://stellarburgers.nomoreparties.site/";
     private static final String CREATE_USER_URL_PATH = "/api/auth/register";
     private static final String LOGIN_USER_URL_PATH = "/api/auth/login";
@@ -28,7 +29,7 @@ public class UserForBurgerService {
             .log(LogDetail.ALL)
             .build();
 
-    @Step("Шаг - создание пользователя")
+    @Step("Создать пользователя")
     public ValidatableResponse createUser(User user) {
         return given()
                 .spec(REQUEST_SPECIFICATION)
@@ -38,7 +39,7 @@ public class UserForBurgerService {
                 .spec(RESPONSE_SPECIFICATION);
     }
 
-    @Step("Шаг - логин пользователя")
+    @Step("Залогиниться пользователем")
     public ValidatableResponse loginUser(Credentials credentials) {
         return given()
                 .spec(REQUEST_SPECIFICATION)
@@ -48,7 +49,7 @@ public class UserForBurgerService {
                 .spec(RESPONSE_SPECIFICATION);
     }
 
-    @Step("Шаг - обновление информации о пользователе с авторизацией")
+    @Step("Обновить информацию об  авторизованном пользователе")
     public ValidatableResponse updateAuthorizedUser(String authToken, User user) {
         return given()
                 .spec(REQUEST_SPECIFICATION)
@@ -59,7 +60,7 @@ public class UserForBurgerService {
                 .spec(RESPONSE_SPECIFICATION);
     }
 
-    @Step("Шаг - обновление информации о пользователе без авторизации")
+    @Step("Обновить информацию о пользователе без авторизации")
     public ValidatableResponse updateUnauthorizedUser(User user) {
         return given()
                 .spec(REQUEST_SPECIFICATION)
@@ -69,7 +70,7 @@ public class UserForBurgerService {
                 .spec(RESPONSE_SPECIFICATION);
     }
 
-    @Step("Шаг - получение информации о пользователе")
+    @Step("Получить информацию о пользователе")
     public ValidatableResponse getInfoUser(String authToken) {
         return given()
                 .spec(REQUEST_SPECIFICATION)
@@ -79,7 +80,7 @@ public class UserForBurgerService {
                 .spec(RESPONSE_SPECIFICATION);
     }
 
-    @Step("Шаг - удаление пользователя")
+    @Step("Удалить пользователя")
     public ValidatableResponse deleteUser(String authToken) {
         return given()
                 .spec(REQUEST_SPECIFICATION)

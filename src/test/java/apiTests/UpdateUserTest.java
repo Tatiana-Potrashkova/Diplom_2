@@ -1,3 +1,5 @@
+package apiTests;
+
 import io.qameta.allure.Step;
 import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.AfterEach;
@@ -9,12 +11,16 @@ import service.UserForBurgerService;
 
 import static org.hamcrest.Matchers.equalTo;
 
+@DisplayName("Тесты на обновление информации о пользователе")
 public class UpdateUserTest {
+
     private static final String UNAUTHORIZED_USER_MESSAGE = "You should be authorised";
     private static final String EXISTING_EMAIL_MESSAGE = "User with such email already exists";
+
     private static final String TEST_NAME = "test_username";
     private static final String TEST_EMAIL = "test_email@email.ru";
     private static final String TEST_PASSWORD = "password";
+
     private static final String UPDATED_TEST_NAME = "new_test_username";
     private static final String UPDATED_TEST_EMAIL = "new_test_email@email.ru";
     private static final String UPDATED_TEST_PASSWORD = "new_password";
@@ -25,7 +31,7 @@ public class UpdateUserTest {
 
     @BeforeEach
     @DisplayName("Подготовка тестовых данных")
-    @Step("Создание тестового пользователя")
+    @Step("Создать тестового пользователя")
     public void before() {
         userForBurgerService = new UserForBurgerService();
         user = new User(TEST_NAME, TEST_EMAIL, TEST_PASSWORD);
@@ -34,7 +40,7 @@ public class UpdateUserTest {
 
     @AfterEach
     @DisplayName("Очистка тестовых данных")
-    @Step("Удаление тестового пользователя")
+    @Step("Удалить тестового пользователя")
     public void after() {
         if (authToken != null) {
             userForBurgerService.deleteUser(authToken);
